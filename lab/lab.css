@@ -1,0 +1,296 @@
+/**
+ * lab.css
+ * -----------------------------------------------------------------------
+ * Styles for the "Interactive Mathematical Art Lab" section only.
+ * Loaded after style.css and namespaced under .lab-* / #lab-* selectors
+ * so it cannot collide with or override the existing curve-loader gallery
+ * styles in style.css.
+ *
+ * Supports a light/dark toggle via the `data-lab-theme` attribute on
+ * <html>, defaulting to dark to match the rest of the page.
+ * -----------------------------------------------------------------------
+ */
+
+:root {
+  --lab-bg: #07070b;
+  --lab-panel: #0d0d14;
+  --lab-border: rgba(255, 255, 255, 0.1);
+  --lab-text: #f5f5f7;
+  --lab-muted: rgba(245, 245, 247, 0.62);
+  --lab-accent: #7cf5d4;
+}
+
+html[data-lab-theme="light"] {
+  --lab-bg: #f4f5f9;
+  --lab-panel: #ffffff;
+  --lab-border: rgba(10, 12, 30, 0.1);
+  --lab-text: #16161d;
+  --lab-muted: rgba(22, 22, 29, 0.62);
+  --lab-accent: #2a8f73;
+}
+
+.lab-section {
+  max-width: 1280px;
+  margin: 56px auto 0;
+  padding: 0 4px;
+}
+
+.lab-section-intro {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.lab-eyebrow {
+  margin: 0 0 8px;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--lab-muted);
+}
+
+.lab-title {
+  margin: 0;
+  font-size: clamp(22px, 3.4vw, 34px);
+  line-height: 1.1;
+  font-weight: 600;
+  color: var(--lab-text);
+}
+
+.lab-subtitle {
+  margin: 10px 0 0;
+  max-width: 64ch;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--lab-muted);
+}
+
+.lab-theme-toggle {
+  appearance: none;
+  flex-shrink: 0;
+  border: 1px solid var(--lab-border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--lab-text);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.lab-theme-toggle:hover {
+  transform: translateY(-1px);
+}
+
+.lab-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.lab-card {
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+  border-radius: 20px;
+  border: 1px solid var(--lab-border);
+  background: var(--lab-panel);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+  color: var(--lab-text);
+}
+
+.lab-card-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.lab-card-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.lab-card-tag {
+  margin: 4px 0 0;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--lab-muted);
+}
+
+.lab-formula {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(124, 245, 212, 0.08);
+  border: 1px solid rgba(124, 245, 212, 0.22);
+  color: var(--lab-accent);
+  font-family: "SF Mono", "JetBrains Mono", "Menlo", monospace;
+  font-size: 12px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.lab-stage {
+  margin-top: 14px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.04);
+  border: 1px solid var(--lab-border);
+  overflow: hidden;
+}
+
+.lab-canvas {
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  display: block;
+  aspect-ratio: 1;
+}
+
+.lab-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 16px 0 8px;
+}
+
+.lab-section-label {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--lab-muted);
+}
+
+.lab-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.lab-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 2px;
+}
+
+.lab-preset-btn {
+  appearance: none;
+  border: 1px solid var(--lab-border);
+  background: rgba(124, 245, 212, 0.08);
+  color: var(--lab-text);
+  border-radius: 999px;
+  padding: 7px 11px;
+  font: inherit;
+  font-size: 11px;
+  line-height: 1.15;
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.lab-preset-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--lab-accent);
+  background: rgba(124, 245, 212, 0.14);
+}
+
+.lab-control {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--lab-border);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.lab-control-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.lab-control-label {
+  font-size: 11px;
+  color: var(--lab-muted);
+}
+
+.lab-control-value {
+  font-family: "SF Mono", "JetBrains Mono", "Menlo", monospace;
+  font-size: 11px;
+  color: var(--lab-text);
+}
+
+.lab-control input[type="range"] {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--lab-accent);
+  background: transparent;
+}
+
+.lab-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.lab-btn {
+  appearance: none;
+  border: 1px solid var(--lab-border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--lab-text);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.lab-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--lab-accent);
+}
+
+.lab-btn-primary {
+  background: rgba(124, 245, 212, 0.14);
+  border-color: rgba(124, 245, 212, 0.4);
+}
+
+.lab-btn-primary.is-active {
+  background: var(--lab-accent);
+  color: #06231b;
+  border-color: var(--lab-accent);
+}
+
+.lab-explain {
+  margin: 14px 0 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--lab-muted);
+}
+
+@media (max-width: 640px) {
+  .lab-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .lab-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .lab-section-intro {
+    flex-direction: column;
+  }
+}

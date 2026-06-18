@@ -1350,7 +1350,7 @@ function formatCurveCode(config) {
     `      <div class="tag">${config.tag}</div>`,
     "    </div>",
     '    <pre class="formula" id="formula"></pre>',
-    '    <a class="back-link" href="https://interactive-mathematical-artlab.netlify.app/" target="_blank" rel="noreferrer">View All</a>',
+    '    <a class="back-link" href="https://interactive-mathartlab.netlify.app/" target="_blank" rel="noreferrer">View All</a>',
     "  </div>",
     "  <script>",
     "    const SVG_NS = 'http://www.w3.org/2000/svg';",

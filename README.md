@@ -4,7 +4,7 @@ TR/EN destekli, statik ve bağımlılıksız bir matematiksel sanat laboratuvar�
 Sayfa; matematiksel eğri yükleyicilerini ve yedi etkileşimli canvas modülünü
 tek bir deneyimde birleştirir.
 
-[Live Site](https://interactive-mathematical-artlab.netlify.app/)
+[Live Site](https://interactive-mathartlab.netlify.app/)
 [GitHub](https://github.com/AnubisZk/interactive-mathartlab)
 [ZSK Solutions](https://www.zsksolutions.net.tr)
 
